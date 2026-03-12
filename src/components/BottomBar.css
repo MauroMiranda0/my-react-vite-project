@@ -1,0 +1,105 @@
+/* wrapper fija abajo (responsiva) */
+.bottom-bar-wrapper {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* para que solo la barra sea clickeable */
+}
+
+/* barra principal */
+.bottom-bar {
+  pointer-events: auto;
+  width: 92vw;
+  max-width: 640px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #d6d6d6;
+  background: #050505;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* botones */
+.bottom-bar-item {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.7;
+  outline: none;
+}
+
+.bottom-bar-item:hover {
+  transform: translateY(-2px) scale(1.05);
+  opacity: 1;
+}
+
+.bottom-bar-item.active {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+/* íconos */
+.icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* móviles muy pequeños */
+@media (max-width: 360px) {
+  .bottom-bar {
+    padding: 10px 16px;
+  }
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* tablets hacia arriba */
+@media (min-width: 768px) {
+  .bottom-bar-wrapper {
+    bottom: 32px;
+  }
+
+  .bottom-bar {
+    width: 480px;
+    padding: 16px 28px;
+  }
+
+  .icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* desktops grandes */
+@media (min-width: 1200px) {
+  .bottom-bar {
+    max-width: 520px;
+  }
+}
+
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-label {
+  font-size: 10px;
+  color: white;
+  opacity: 0.8;
+}
